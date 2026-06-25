@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break Time – moodify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="break.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    
+    <aside class="left-panel">
+      <div class="brand">mood<span>ify</span></div>
+
+      <div class="hero-section">
+        <p class="section-tag">Break time</p>
+        <h1>Breathe.<br><em>Rest.</em> Recharge.</h1>
+        <p class="sub">Step away, hydrate, stretch your legs. Your timer is paused.</p>
+      </div>
+
+      
+      <div class="tip-card">
+        <p class="tip-label">Quick tip</p>
+        <p class="tip-text" id="tipText">
+          Look at something 20 feet away for 20 seconds to rest your eyes. 👁️
+        </p>
+      </div>
+
+      
+      <div class="breaks-card">
+        <div class="breaks-icon">☕</div>
+        <div>
+          <div class="breaks-label">Breaks taken</div>
+          <div class="breaks-value" id="breakCountDisplay">1</div>
+        </div>
+      </div>
+
+      <button class="redo-btn" id="endBtn">
+        ⏹ End session
+      </button>
+    </aside>
+
+    
+    <main class="right-panel">
+
+      <div class="right-header">
+        <span class="section-tag">Stopwatch</span>
+        <h2>Break duration</h2>
+      </div>
+
+      <div class="stopwatch-block">
+        <div class="stopwatch-display" id="breakTimer">00:00:00</div>
+        <p class="stopwatch-sub">break time elapsed</p>
+      </div>
+
+      <div class="status-badge">
+        <span class="rest-dot"></span>
+        On a break
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-chip">💧 Drink water</div>
+        <div class="tip-chip">🚶 Walk around</div>
+        <div class="tip-chip">🧘 Stretch</div>
+        <div class="tip-chip">👁️ Rest your eyes</div>
+      </div>
+
+      <button class="resume-btn" id="resumeBtn">
+        <span>▶ Resume studying</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script src="break.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Session Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    
+    <aside class="left-panel">
+      <div class="brand">mood<span>ify</span></div>
+
+      <div class="hero-section">
+        <p class="section-tag">Session Setup</p>
+        <h1>Let's build your <em>session.</em></h1>
+        <p class="sub">Customise your study block. Your readiness score has already shaped the defaults below.</p>
+      </div>
+
+      <div class="suggestion-card">
+        <p class="suggestion-label">AI Suggests</p>
+        <div class="suggestion-row">
+          <span class="suggestion-icon">⏱</span>
+          <span class="suggestion-value" id="suggestionText">1.5–2 hours</span>
+        </div>
+        <div class="suggestion-row">
+          <span class="suggestion-icon">🔁</span>
+          <span class="suggestion-value" id="focusText">35 min focus / 10 min break</span>
+        </div>
+      </div>
+
+      <button class="redo-btn" onclick="window.location.href='recommendation.html'">
+        ← Back to results
+      </button>
+    </aside>
+
+    
+    <main class="right-panel">
+
+      <div class="right-header">
+        <span class="section-tag">Customise</span>
+        <h2>Your study session</h2>
+      </div>
+
+      
+      <div class="setup-card">
+        <p class="card-label">Study duration</p>
+        <div class="duration-options">
+          <button class="duration-btn" data-minutes="30">30m</button>
+          <button class="duration-btn" data-minutes="60">1h</button>
+          <button class="duration-btn" data-minutes="90">1h 30m</button>
+          <button class="duration-btn" data-minutes="120">2h</button>
+          <button class="duration-btn" data-minutes="180">3h</button>
+          <button class="duration-btn custom-trigger" data-minutes="custom">Custom</button>
+        </div>
+      </div>
+
+      
+      <div class="setup-card" id="customSliderCard" style="display:none;">
+        <div class="slider-top">
+          <p class="card-label">Custom duration</p>
+          <div class="slider-display">
+            <span id="sliderValue">90</span>
+            <span class="slider-unit">min</span>
+          </div>
+        </div>
+        <input type="range" min="15" max="180" value="90" id="durationSlider" class="slider blue-slider">
+        <div class="slider-labels">
+          <span>15 min</span>
+          <span>3 hours</span>
+        </div>
+      </div>
+
+      
+      <div class="setup-card">
+        <p class="card-label">What are you studying?</p>
+        <div class="dropdown">
+          <button class="dropdown-btn" id="dropdownBtn">
+            <span id="selectedSubject">Mathematics</span>
+            <span class="arrow" id="arrow">⌄</span>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-item active">Mathematics</div>
+            <div class="dropdown-item">Physics</div>
+            <div class="dropdown-item">Chemistry</div>
+            <div class="dropdown-item">Biology</div>
+            <div class="dropdown-item">History</div>
+            <div class="dropdown-item">Literature</div>
+            <div class="dropdown-item">Computer Science</div>
+            <div class="dropdown-item">Language</div>
+            <div class="dropdown-item">Economics</div>
+            <div class="dropdown-item">Art</div>
+            <div class="dropdown-item">Music</div>
+            <div class="dropdown-item" data-value="other">Other</div>
+          </div>
+        </div>
+
+        
+        <div class="other-input-wrap" id="otherInputWrap" style="display:none;">
+          <input
+            type="text"
+            id="otherSubjectInput"
+            class="other-input"
+            placeholder="Type your subject…"
+            maxlength="60"
+          />
+        </div>
+      </div>
+
+      
+      <button class="start-btn" id="startBtn">
+        Start studying
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recommendation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="recommendation.css">
+</head>
+<body>
+ 
+  <div class="app-shell">
+ 
+    
+    <aside class="left-panel">
+      <div class="brand">mood<span>ify</span></div>
+ 
+      <div class="hero-section">
+        <p class="section-tag">Your result</p>
+        <h1>You're ready —<br>here's your <em>plan.</em></h1>
+        <h2 id="todayDate">Monday, May 25</h2>
+      </div>
+ 
+      
+      <div class="score-card">
+        <div class="circle-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="55"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="10" fill="none"/>
+            <circle id="progressCircle"
+              cx="70" cy="70" r="55"
+              stroke="url(#scoreGrad)"
+              stroke-width="10" fill="none"
+              stroke-linecap="round"
+              stroke-dasharray="345"
+              stroke-dashoffset="100"
+              transform="rotate(-90 70 70)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e83e8c"/>
+                <stop offset="100%" stop-color="#7ea6ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-text">
+            <span id="scoreNumber">6.7</span>
+            <p>/ 10</p>
+          </div>
+        </div>
+ 
+        <div class="score-meta">
+          <div class="score-label">Readiness<br>Score</div>
+          <div class="score-badge" id="scoreBadge">Good</div>
+        </div>
+      </div>
+ 
+      
+      <div class="why-section">
+        <p class="why-title">Why this score</p>
+        <p class="why-text" id="whyText">
+          Your energy and motivation levels are moderate, while stress is manageable. A medium-length focused session is recommended.
+        </p>
+      </div>
+ 
+      
+      <button class="redo-btn" onclick="window.location.href='index.html'">
+        ← Back to check-in
+      </button>
+    </aside>
+ 
+    
+    <main class="right-panel">
+ 
+      <div class="right-header">
+        <span class="section-tag">Recommended for you today</span>
+        <h2>Your study plan</h2>
+      </div>
+ 
+      
+      <div class="plan-grid">
+ 
+        <div class="plan-card accent-blue">
+          <div class="plan-icon">⏱</div>
+          <div class="plan-value" id="studyHours">1.5–2 hrs</div>
+          <div class="plan-desc">total study time</div>
+        </div>
+ 
+        <div class="plan-card accent-pink">
+          <div class="plan-icon">🔁</div>
+          <div class="plan-value" id="sessionPlan">35 / 10</div>
+          <div class="plan-desc">focus / break (min)</div>
+        </div>
+ 
+      </div>
+ 
+      
+      <div class="breakdown-card">
+        <p class="breakdown-title">Session breakdown</p>
+        <div class="breakdown-list" id="breakdownList">
+          
+        </div>
+      </div>
+ 
+      
+      <div class="tips-card">
+        <p class="tips-title">Quick tips for today</p>
+        <ul class="tips-list" id="tipsList">
+          
+        </ul>
+      </div>
+ 
+      
+      <button class="main-btn" onclick="window.location.href='setup.html'">
+        Set up my session
+        <span class="btn-arrow">→</span>
+      </button>
+ 
+    </main>
+  </div>
+ 
+  <script src="recommendation.js"></script>
+</body>
+</html>

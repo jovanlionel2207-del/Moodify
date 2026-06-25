@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Tracker – moodify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  
+  <aside class="left-panel">
+    <div class="brand">mood<span>ify</span></div>
+
+    <div class="hero-section">
+      <p class="section-tag">Your progress</p>
+      <h1>Study<br><em>Tracker.</em></h1>
+      <p class="sub" id="dateText">Monday, May 25</p>
+    </div>
+
+    
+    <div class="summary-card">
+      <p class="summary-label">Today at a glance</p>
+      <div class="summary-row">
+        <span class="summary-icon">📖</span>
+        <div>
+          <div class="summary-value" id="todayMinutes">0m</div>
+          <div class="summary-desc">studied today</div>
+        </div>
+      </div>
+      <div class="summary-row">
+        <span class="summary-icon">🎯</span>
+        <div>
+          <div class="summary-value" id="todaySessions">0</div>
+          <div class="summary-desc">sessions completed</div>
+        </div>
+      </div>
+      <div class="summary-row">
+        <span class="summary-icon">⭐</span>
+        <div>
+          <div class="summary-value" id="todayScore">—</div>
+          <div class="summary-desc">average score</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="new-session-btn" id="newSessionBtn">
+      + New session
+    </button>
+  </aside>
+
+  
+  <main class="right-panel">
+
+    <div class="right-header">
+      <span class="section-tag">Overview</span>
+      <h2>Your sessions</h2>
+    </div>
+
+    
+    <div class="tabs">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="weekly">Weekly</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+
+    
+    <div class="tab-content active" id="today">
+      <div class="session-list" id="todaySessionsList">
+        <div class="empty-state">No sessions yet today. Start one to see it here.</div>
+      </div>
+    </div>
+
+    
+    <div class="tab-content" id="weekly">
+
+      <div class="weekly-stats">
+        <div class="weekly-stat-card accent-blue">
+          <div class="ws-icon">📚</div>
+          <div class="ws-value" id="weeklyMinutes">0m</div>
+          <div class="ws-label">Total study</div>
+        </div>
+        <div class="weekly-stat-card accent-pink">
+          <div class="ws-icon">🔁</div>
+          <div class="ws-value" id="weeklySessions">0</div>
+          <div class="ws-label">Sessions</div>
+        </div>
+        <div class="weekly-stat-card accent-blue">
+          <div class="ws-icon">⭐</div>
+          <div class="ws-value" id="weeklyScore">—</div>
+          <div class="ws-label">Avg score</div>
+        </div>
+      </div>
+
+      <div class="week-chart-card">
+        <p class="card-label">Study time this week</p>
+        <div class="week-chart" id="weekChart"></div>
+      </div>
+
+      
+      <div class="insights-card">
+        <div class="insights-top">
+          <div>
+            <p class="card-label">AI Weekly Insights</p>
+            <p class="insights-desc">Generate insights to see your patterns and tips</p>
+          </div>
+          <span class="insights-icon">✨</span>
+        </div>
+        <div class="insights-output" id="insightsOutput" style="display:none;">
+          <p id="insightsText"></p>
+        </div>
+        <button class="insights-btn" id="insightsBtn">
+          Generate insights
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+    </div>
+
+    
+    <div class="tab-content" id="history">
+      <div class="history-list" id="historyList">
+        <div class="empty-state">No history yet. Complete a session to see it here.</div>
+      </div>
+      <button class="clear-btn" id="clearHistoryBtn">Clear all history</button>
+    </div>
+
+  </main>
+</div>
+
+<script src="tracker.js"></script>
+</body>
+</html>

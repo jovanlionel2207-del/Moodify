@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Session – moodify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    
+    <aside class="left-panel">
+      <div class="brand">mood<span>ify</span></div>
+
+      <div class="hero-section">
+        <p class="section-tag">In session</p>
+        <h1>Stay in the <em>zone.</em></h1>
+        <p class="sub" id="subjectDisplay">Mathematics</p>
+      </div>
+
+      
+      <div class="ring-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="72"
+            stroke="rgba(255,255,255,0.1)"
+            stroke-width="10" fill="none"/>
+          <circle id="progressRing"
+            cx="90" cy="90" r="72"
+            stroke="url(#ringGrad)"
+            stroke-width="10" fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="452"
+            stroke-dashoffset="452"
+            transform="rotate(-90 90 90)"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e83e8c"/>
+              <stop offset="100%" stop-color="#7ea6ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-text">
+          <span id="progressPercent">0%</span>
+          <p>complete</p>
+        </div>
+      </div>
+
+      
+      <div class="stats-card">
+        <div class="stat">
+          <span class="stat-label">Target</span>
+          <span class="stat-value" id="targetDisplay">1h 30m</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-label">Studied</span>
+          <span class="stat-value" id="studiedDisplay">0m</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-label">Breaks</span>
+          <span class="stat-value" id="breaksDisplay">0</span>
+        </div>
+      </div>
+
+      
+      <div class="mood-chip" id="moodChip">😐 Neutral</div>
+
+      <button class="redo-btn" onclick="if(confirm('End session?')){ localStorage.removeItem('remainingSeconds'); window.location.href='setup.html'; }">
+        ⏹ End session
+      </button>
+    </aside>
+
+    
+    <main class="right-panel">
+
+      <div class="timer-header">
+        <span class="section-tag">Countdown</span>
+        <h2>Time remaining</h2>
+      </div>
+
+      <div class="timer-block">
+        <div class="timer-display" id="timer">01:30:00</div>
+        <p class="timer-sub">remaining in this session</p>
+      </div>
+
+      <div class="status-badge" id="statusBadge">
+        <span class="pulse-dot"></span>
+        Focused right now
+      </div>
+
+      <div class="action-row">
+        <button class="break-btn" id="breakBtn">
+          <span class="btn-icon">⏸</span>
+          <span>Take a break</span>
+        </button>
+        <button class="finish-btn" id="finishBtn">
+          <span class="btn-icon">✓</span>
+          <span>Finish session</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="study.js"></script>
+</body>
+</html>

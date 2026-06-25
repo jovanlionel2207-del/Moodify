@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    
+    <aside class="left-panel">
+      <div class="brand">mood<span>ify</span></div>
+
+      <div class="hero-section">
+        <h1>How are<br><em>you</em> today?</h1>
+        <p class="sub">A quick check-in to understand yourself better. Takes about 60 seconds.</p>
+      </div>
+
+      <div class="meta-inputs">
+        <div class="meta-field">
+          <label>Date</label>
+          <input type="date" id="dateInput">
+        </div>
+        <div class="meta-field">
+          <label>Time</label>
+          <input type="time" id="timeInput">
+        </div>
+      </div>
+
+      <div class="mood-grid">
+        <button class="mood-btn" data-mood="Rad" data-emoji="😊" data-color="green" onclick="selectMood(this)">
+          <span class="emoji">😊</span>
+          <span class="mood-label">Rad</span>
+        </button>
+        <button class="mood-btn" data-mood="Good" data-emoji="🙂" data-color="blue" onclick="selectMood(this)">
+          <span class="emoji">🙂</span>
+          <span class="mood-label">Good</span>
+        </button>
+        <button class="mood-btn active" data-mood="Neutral" data-emoji="😐" data-color="lavender" onclick="selectMood(this)">
+          <span class="emoji">😐</span>
+          <span class="mood-label">Neutral</span>
+        </button>
+        <button class="mood-btn" data-mood="Bad" data-emoji="☹️" data-color="peach" onclick="selectMood(this)">
+          <span class="emoji">☹️</span>
+          <span class="mood-label">Bad</span>
+        </button>
+        <button class="mood-btn" data-mood="Awful" data-emoji="😫" data-color="rose" onclick="selectMood(this)">
+          <span class="emoji">😫</span>
+          <span class="mood-label">Awful</span>
+        </button>
+      </div>
+
+      <div class="selected-display" id="selectedMood">
+        <span class="sel-emoji">😐</span>
+        <div>
+          <div class="sel-label">Feeling</div>
+          <div class="sel-value">Neutral</div>
+        </div>
+      </div>
+    </aside>
+
+    
+    <main class="right-panel">
+
+      <div class="sliders-header">
+        <span class="section-tag">Check-in</span>
+        <h2>A little more detail</h2>
+      </div>
+
+      <div class="sliders-grid">
+
+        <div class="slider-card" data-accent="blue">
+          <div class="card-top">
+            <div class="card-icon">🧠</div>
+            <div class="card-info">
+              <div class="card-title">Stress Level</div>
+              <div class="card-ends"><span>Calm</span><span>Wired</span></div>
+            </div>
+            <div class="card-value" id="stressValue">0</div>
+          </div>
+          <input type="range" min="0" max="10" value="0" id="stressSlider" class="slider blue-slider">
+        </div>
+
+        <div class="slider-card" data-accent="pink">
+          <div class="card-top">
+            <div class="card-icon">🌙</div>
+            <div class="card-info">
+              <div class="card-title">Hours Slept</div>
+              <div class="card-ends"><span>0h</span><span>12h</span></div>
+            </div>
+            <div class="card-value" id="sleepValue">0</div>
+          </div>
+          <input type="range" min="0" max="12" value="0" id="sleepSlider" class="slider pink-slider">
+        </div>
+
+        <div class="slider-card" data-accent="blue">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div class="card-info">
+              <div class="card-title">Energy Level</div>
+              <div class="card-ends"><span>Drained</span><span>Charged</span></div>
+            </div>
+            <div class="card-value" id="energyValue">0</div>
+          </div>
+          <input type="range" min="0" max="10" value="0" id="energySlider" class="slider blue-slider">
+        </div>
+
+        <div class="slider-card" data-accent="pink">
+          <div class="card-top">
+            <div class="card-icon">🎯</div>
+            <div class="card-info">
+              <div class="card-title">Focus Ability</div>
+              <div class="card-ends"><span>Scattered</span><span>Laser</span></div>
+            </div>
+            <div class="card-value" id="focusValue">0</div>
+          </div>
+          <input type="range" min="0" max="10" value="0" id="focusSlider" class="slider pink-slider">
+        </div>
+
+        <div class="slider-card wide" data-accent="blue">
+          <div class="card-top">
+            <div class="card-icon">📚</div>
+            <div class="card-info">
+              <div class="card-title">Motivation to Study</div>
+              <div class="card-ends"><span>Can't be bothered</span><span>Super motivated</span></div>
+            </div>
+            <div class="card-value" id="motivationValue">0</div>
+          </div>
+          <input type="range" min="0" max="10" value="0" id="motivationSlider" class="slider blue-slider">
+        </div>
+
+      </div>
+
+      <button class="continue-btn" onclick="goToRecommendation()">
+        Continue
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
